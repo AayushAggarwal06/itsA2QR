@@ -15,6 +15,12 @@ itsA2QR allows users to generate and download QR codes for external website link
 - No watermark.
 - No expiry or scan limits imposed by itsA2QR.
 
+## Live Demo
+
+Try itsA2QR here:
+
+https://itsa2qr.onrender.com
+
 ## Technology Stack
 
 - Python
@@ -29,7 +35,7 @@ itsA2QR allows users to generate and download QR codes for external website link
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/AayushAggarwal06/itsA2QR.git
 cd itsA2QR
 ```
 
