@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>itsA2QR - Free QR Code Generator | No Expiry</title>
+
+    <meta name="description"
+        content="Create free static QR codes for website links. Download your QR code without subscriptions, expiry dates or scan limits.">
+
+    <meta name="keywords"
+        content="free QR code generator, static QR code, website QR code, itsA2QR">
+
+    <meta name="theme-color" content="#7055e8">
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav">
+
+            <a href="/" class="brand" aria-label="itsA2QR home">
+                itsA2QR<span>.</span>
+            </a>
+
+            <span class="free-label">100% FREE</span>
+
+        </div>
+    </header>
+
+
+    <main class="container">
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <span class="eyebrow">
+                SIMPLE. FREE. FOREVER.
+            </span>
+
+            <h1>
+                Create QR Codes.<br>
+                <span>Without Limits.</span>
+            </h1>
+
+            <p class="hero-description">
+                Turn any website link into a QR code in seconds.
+                No subscription, no expiry and no hidden charges.
+            </p>
+
+        </section>
+
+
+        <!-- QR Generator -->
+        <section class="generator-card" aria-label="QR code generator">
+
+            <form method="POST" action="{{ url_for('home') }}">
+
+                <label for="url">
+                    Enter your website URL
+                </label>
+
+                <div class="input-group">
+
+                    <input
+                        type="url"
+                        id="url"
+                        name="url"
+                        placeholder="https://example.com"
+                        value="{{ submitted_url }}"
+                        maxlength="2048"
+                        autocomplete="url"
+                        spellcheck="false"
+                        required
+                        aria-describedby="url-hint"
+                    >
+
+                    <button type="submit" class="generate-btn">
+                        Generate QR Code
+                    </button>
+
+                </div>
+
+                <p class="input-hint" id="url-hint">
+                    Enter a complete website link starting with
+                    http:// or https://
+                </p>
+
+            </form>
+
+
+            <!-- Error Message -->
+            {% if error %}
+
+                <div class="error-message" role="alert">
+                    <strong>Unable to generate QR code.</strong>
+                    <p>{{ error }}</p>
+                </div>
+
+            {% endif %}
+
+
+            <!-- QR Result -->
+            {% if qr_image %}
+
+                <div class="qr-result" aria-live="polite">
+
+                    <div class="success-message">
+                        <span class="success-icon">✓</span>
+                        Your QR code is ready!
+                    </div>
+
+                    <div class="qr-image-wrapper">
+
+                        <img
+                            src="data:image/png;base64,{{ qr_image }}"
+                            alt="Generated static QR code"
+                            class="qr-image"
+                            width="290"
+                            height="290"
+                        >
+
+                    </div>
+
+                    <p class="qr-url">
+                        {{ submitted_url }}
+                    </p>
+
+
+                    <!-- Download Button -->
+                    <form method="POST"
+                          action="{{ url_for('download') }}">
+
+                        <input
+                            type="hidden"
+                            name="url"
+                            value="{{ submitted_url }}"
+                        >
+
+                        <button type="submit" class="download-btn">
+                            <span aria-hidden="true">↓</span>
+                            Download QR Code (PNG)
+                        </button>
+
+                    </form>
+
+                    <p class="download-hint">
+                        Free download · No watermark · No expiry
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- Features -->
+        <section class="features">
+
+            <div class="feature">
+
+                <span class="feature-icon">∞</span>
+
+                <h3>No Expiration</h3>
+
+                <p>
+                    Your static QR code has no expiry imposed by us.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <span class="feature-icon">₹0</span>
+
+                <h3>Completely Free</h3>
+
+                <p>
+                    Generate and download without paying anything.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <span class="feature-icon">✓</span>
+
+                <h3>No Scan Limits</h3>
+
+                <p>
+                    We don't impose scan limits on generated QR codes.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- About Section -->
+        <section class="about-section">
+
+            <h2>Why choose itsA2QR?</h2>
+
+            <p>
+                itsA2QR creates static QR codes that store your original
+                website link directly. You don't need a subscription,
+                account or third-party redirect service to use your QR code.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <p>
+            © 2026 itsA2QR. Free QR codes for everyone.
+        </p>
+
+        <p>
+            Generate once. Download once. Use forever.
+        </p>
+
+    </footer>
+
+</body>
+</html>
